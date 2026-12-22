@@ -8,7 +8,7 @@ ELK stack.
 
 ## Architecture
 
-![Architecture](diagrams/rg-own-soc.png)
+![Architecture](diagrams/rg-own-soc-diagram.png)
 
 Traffic reaches the environment only through two controlled paths: HTTP
 through the load balancer, and SSH/RDP administration through Azure Bastion.
