@@ -32,7 +32,7 @@ movement between subnets. See `evidence/Az_subnets.png`,
 The initial design used a dedicated jumpbox VM for administrative access,
 with Ansible running from a container on it:
 
-![Initial design with jumpbox](diagrams/rg-own-soc-jumpbox-diagram.png)
+![Initial design with jumpbox](diagrams/rg-own-soc-diagram.png)
 
 This VM was later removed. The subscription's vCPU quota (4 vCPUs total)
 did not leave room for both a jumpbox and the ELK VM at the same time.
