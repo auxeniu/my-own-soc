@@ -8,7 +8,7 @@ ELK stack.
 
 ## Architecture
 
-![Architecture](diagrams/rg-own-soc-diagram.png)
+![Architecture](diagrams/rg-own-soc.png)
 
 Traffic reaches the environment only through two controlled paths: HTTP
 through the load balancer, and SSH/RDP administration through Azure Bastion.
@@ -27,10 +27,19 @@ specific traffic it needs, and a Deny-VNet-Inbound rule stops lateral
 movement between subnets. See `evidence/Az_subnets.png`,
 `evidence/Az_nsg_siem_inboud_rules.png`, and `evidence/nsg-mgmt-rules.png`.
 
-An earlier version of this setup used a self-managed jumpbox for
-administration (`evidence/rg-own-soc.png`). It was later replaced with Azure
-Bastion to work around a vCPU quota limit on the subscription, without
-giving up the "no public SSH" principle.
+## Design evolution: from a self-managed jumpbox to Azure Bastion
+
+The initial design used a dedicated jumpbox VM for administrative access,
+with Ansible running from a container on it:
+
+![Initial design with jumpbox](diagrams/rg-own-soc-jumpbox-diagram.png)
+
+This VM was later removed. The subscription's vCPU quota (4 vCPUs total)
+did not leave room for both a jumpbox and the ELK VM at the same time.
+Azure Bastion replaced it as the administrative access point: it does not
+consume vCPU quota, and it keeps the same principle the jumpbox was meant to
+enforce — no VM with a public SSH port. Ansible playbooks were adjusted to
+run locally on each target VM instead of from a central control node.
 
 ## What this covers
 
@@ -98,7 +107,7 @@ checked afterward in Kibana Discover, filtering on `url.original`,
 | Brute Force | T1110 — Brute Force |
 | Scanning (nmap, nikto) | T1046 — Network Service Discovery |
 
-## Mitigation, tested rather than assumed
+## Mitigation
 
 DVWA's "High" security level only escapes special characters; the same
 UNION-based payload still worked. The actual fix came from DVWA's
