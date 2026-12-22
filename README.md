@@ -104,7 +104,7 @@ DVWA's "High" security level only escapes special characters; the same
 UNION-based payload still worked. The actual fix came from DVWA's
 "Impossible" level, which uses parameterized queries:
 
-![SQLi against Impossible level](evidence/sqli-impossible-security.png)
+![SQLi against Impossible level](evidence/sqli-imposs-security.png)
 
 The request still appears in Kibana either way — the application stopped
 leaking data, but the attempt remained visible in the logs.
